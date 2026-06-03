@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://bq8o3cmxtc0bo"]
+
+[ext_resource type="Script" path="res://script/key.gd" id="1_gw6hf"]
+[ext_resource type="Texture2D" uid="uid://3e8vk7ka6s01" path="res://assest/key.png" id="1_pfdlx"]
+[ext_resource type="AudioStream" uid="uid://oktb8g0f7ohc" path="res://sound/key_pickup.mp3" id="3_17ju6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mhlyk"]
+size = Vector2(8, 4)
+
+[node name="key" type="Area2D"]
+collision_layer = 0
+collision_mask = 32
+script = ExtResource("1_gw6hf")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(5.96046e-08, 2.98023e-08)
+scale = Vector2(0.625, 0.545455)
+texture = ExtResource("1_pfdlx")
+region_enabled = true
+region_rect = Rect2(1, 1, 16, 11)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_mhlyk")
+
+[node name="keyPickUP" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_17ju6")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

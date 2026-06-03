@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://c0hdgoqlxdtgj"]
+
+[ext_resource type="Texture2D" uid="uid://dr5sqqcn074i2" path="res://assest/food/sandwitch.png" id="1_0xl5c"]
+[ext_resource type="Script" path="res://data/script/item.gd" id="2_nmtkt"]
+
+[resource]
+script = ExtResource("2_nmtkt")
+itemName = "sandwitch"
+itemSprite = ExtResource("1_0xl5c")

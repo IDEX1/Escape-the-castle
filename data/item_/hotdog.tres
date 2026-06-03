@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bhnwg3l12qcve"]
+
+[ext_resource type="Texture2D" uid="uid://djw2w2dead6ag" path="res://assest/food/hotdog1.png" id="1_4ioo4"]
+[ext_resource type="Script" path="res://data/script/item.gd" id="2_4c3nd"]
+
+[resource]
+script = ExtResource("2_4c3nd")
+itemName = "hotdog"
+itemSprite = ExtResource("1_4ioo4")

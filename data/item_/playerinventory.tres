@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="InventoryStructure" load_steps=3 format=3 uid="uid://c533h2x5ib3kj"]
+
+[ext_resource type="Script" path="res://data/script/item.gd" id="1_id7py"]
+[ext_resource type="Script" path="res://data/script/Inventory_Structure.gd" id="4_eancv"]
+
+[resource]
+script = ExtResource("4_eancv")
+Items = Array[ExtResource("1_id7py")]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])

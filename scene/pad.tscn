@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://dd4gp01pxr8om"]
+
+[ext_resource type="Script" path="res://script/Pad.gd" id="1_21shd"]
+[ext_resource type="Texture2D" uid="uid://ld6fswhqxcs1" path="res://assest/pad.png" id="2_bgpg8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_470cj"]
+size = Vector2(13, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8n48"]
+size = Vector2(13, 16)
+
+[node name="Pad" type="Area2D"]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_21shd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_bgpg8")
+hframes = 8
+vframes = 2
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_470cj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -1)
+shape = SubResource("RectangleShape2D_x8n48")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

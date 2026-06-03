@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bxy8ycuucvx71"
+path="res://.godot/imported/00 - Blake Speers - Country Drifters.ogg-fe886587135ef71fdeb8a2eedf4c9ae9.oggvorbisstr"
+
+[deps]
+
+source_file="res://sound/00 - Blake Speers - Country Drifters.ogg"
+dest_files=["res://.godot/imported/00 - Blake Speers - Country Drifters.ogg-fe886587135ef71fdeb8a2eedf4c9ae9.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://djyqbvbs13qwh"]
+
+[ext_resource type="Script" path="res://script/itemScript.gd" id="1_ohtss"]
+[ext_resource type="Texture2D" uid="uid://do0n3tt6rvt7y" path="res://assest/food/taco.png" id="1_uwf0k"]
+[ext_resource type="Resource" uid="uid://qnc0vjv5ncho" path="res://data/item_/taco.tres" id="2_tcs50"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khk5a"]
+size = Vector2(13, 9)
+
+[node name="taco" type="Area2D"]
+collision_layer = 512
+collision_mask = 512
+script = ExtResource("1_ohtss")
+itemResource = ExtResource("2_tcs50")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_uwf0k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_khk5a")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

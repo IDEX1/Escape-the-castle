@@ -1,0 +1,48 @@
+[gd_scene load_steps=3 format=3 uid="uid://dr3k0hbpebbho"]
+
+[ext_resource type="Texture2D" uid="uid://8du3xoxbbyat" path="res://assest/inventory/ss.png" id="1_bp7sl"]
+[ext_resource type="Script" path="res://script/slot.gd" id="1_jum88"]
+
+[node name="slot" type="Control"]
+custom_minimum_size = Vector2(16, 15)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -264.0
+offset_bottom = -105.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jum88")
+
+[node name="Panel" type="Panel" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 15.0
+
+[node name="TextureRect" type="TextureRect" parent="Panel"]
+custom_minimum_size = Vector2(16, 15)
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 15.0
+texture = ExtResource("1_bp7sl")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="CenterContainer/Panel"]
+position = Vector2(4.17233e-07, 0.5)
+scale = Vector2(0.8, 0.6875)

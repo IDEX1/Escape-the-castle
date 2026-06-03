@@ -1,0 +1,142 @@
+[gd_scene load_steps=4 format=3 uid="uid://hh7bh2tes25j"]
+
+[ext_resource type="Script" path="res://script/inventory.gd" id="1_f7k1c"]
+[ext_resource type="Texture2D" uid="uid://k21jsepyatr8" path="res://assest/inventory/epmtyInventory.png" id="1_qki2a"]
+[ext_resource type="PackedScene" uid="uid://dr3k0hbpebbho" path="res://scene/slot.tscn" id="2_wraxp"]
+
+[node name="inventory" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("1_f7k1c")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.5
+offset_top = -37.5
+offset_right = 37.5
+offset_bottom = 37.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_qki2a")
+
+[node name="slot" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -55.0
+offset_bottom = -56.0
+
+[node name="slot3" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 21.0
+offset_top = 4.0
+offset_right = -38.0
+offset_bottom = -56.0
+
+[node name="slot2" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 38.0
+offset_top = 4.0
+offset_right = -21.0
+offset_bottom = -54.0
+
+[node name="slot4" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 55.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -56.0
+
+[node name="slot5" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 4.0
+offset_top = 21.0
+offset_right = -55.0
+offset_bottom = -39.0
+
+[node name="slot8" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 21.0
+offset_top = 21.0
+offset_right = -38.0
+offset_bottom = -39.0
+
+[node name="slot6" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 38.0
+offset_top = 21.0
+offset_right = -21.0
+offset_bottom = -39.0
+
+[node name="slot7" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 55.0
+offset_top = 21.0
+offset_right = -4.0
+offset_bottom = -39.0
+
+[node name="slot9" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 4.0
+offset_top = 38.0
+offset_right = -55.0
+offset_bottom = -22.0
+
+[node name="slot12" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 21.0
+offset_top = 38.0
+offset_right = -38.0
+offset_bottom = -22.0
+
+[node name="slot10" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 38.0
+offset_top = 38.0
+offset_right = -21.0
+offset_bottom = -22.0
+
+[node name="slot11" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 55.0
+offset_top = 38.0
+offset_right = -4.0
+offset_bottom = -22.0
+
+[node name="slot13" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 4.0
+offset_top = 55.0
+offset_right = -55.0
+offset_bottom = -5.0
+
+[node name="slot16" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 21.0
+offset_top = 55.0
+offset_right = -38.0
+offset_bottom = -5.0
+
+[node name="slot14" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 38.0
+offset_top = 55.0
+offset_right = -21.0
+offset_bottom = -5.0
+
+[node name="slot15" parent="TextureRect" instance=ExtResource("2_wraxp")]
+layout_mode = 1
+offset_left = 55.0
+offset_top = 55.0
+offset_right = -4.0
+offset_bottom = -5.0

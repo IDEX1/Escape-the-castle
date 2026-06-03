@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://b6skr87qkejf7"]
+
+[ext_resource type="Script" path="res://script/itemScript.gd" id="1_r11sy"]
+[ext_resource type="Resource" uid="uid://c0hdgoqlxdtgj" path="res://data/item_/sandwitch.tres" id="2_x1lyy"]
+[ext_resource type="Texture2D" uid="uid://dr5sqqcn074i2" path="res://assest/food/sandwitch.png" id="3_db8ad"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khk5a"]
+size = Vector2(13, 9)
+
+[node name="sandwitch" type="Area2D"]
+collision_layer = 512
+collision_mask = 512
+script = ExtResource("1_r11sy")
+itemResource = ExtResource("2_x1lyy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_db8ad")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_khk5a")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

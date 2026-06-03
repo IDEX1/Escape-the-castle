@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://bwcg5fsedjr5e"]
+
+[ext_resource type="FontFile" uid="uid://wf2ehpt4wnot" path="res://font/I-pixel-u.ttf" id="1_rvtre"]
+
+[resource]
+font = ExtResource("1_rvtre")
+font_size = 32

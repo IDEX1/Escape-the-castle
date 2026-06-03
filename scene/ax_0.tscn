@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=3 uid="uid://bacjpkna8wxwi"]
+
+[ext_resource type="Texture2D" uid="uid://ddwx81haaekeb" path="res://assest/fqssssssssss.png" id="1_cfo6u"]
+[ext_resource type="Script" path="res://scene/ax_0.gd" id="2_t6shg"]
+
+[sub_resource type="Animation" id="Animation_ob4ao"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_6e5ae"]
+resource_name = "axu"
+length = 0.7
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_06te4"]
+_data = {
+"RESET": SubResource("Animation_ob4ao"),
+"axu": SubResource("Animation_6e5ae")
+}
+
+[node name="ax0" type="Sprite2D"]
+texture = ExtResource("1_cfo6u")
+hframes = 4
+region_rect = Rect2(0, 0, 17, 17)
+script = ExtResource("2_t6shg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_06te4")
+}
+speed_scale = 1.5

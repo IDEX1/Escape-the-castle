@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://qin6yti6fldy"]
+
+[ext_resource type="Script" path="res://script/MovableA.gd" id="1_coxwq"]
+[ext_resource type="Texture2D" uid="uid://cvyi044vyxsgj" path="res://assest/ground.png" id="2_bp41y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_da1q3"]
+size = Vector2(20, 4)
+
+[node name="StaticBody2D" type="CharacterBody2D"]
+script = ExtResource("1_coxwq")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-4.76837e-07, 0)
+scale = Vector2(1.25, 1.33333)
+texture = ExtResource("2_bp41y")
+region_enabled = true
+region_rect = Rect2(109.907, 11.9868, 16.2178, 3.11244)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_da1q3")

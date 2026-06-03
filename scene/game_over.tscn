@@ -1,0 +1,52 @@
+[gd_scene load_steps=5 format=3 uid="uid://02q2erf18w1t"]
+
+[ext_resource type="FontFile" uid="uid://caoedbpcr00ey" path="res://font/RETRO_SPACE_INV.ttf" id="1_0dv8r"]
+[ext_resource type="Script" path="res://script/game_over.gd" id="1_7yyp5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_04121"]
+font = ExtResource("1_0dv8r")
+font_size = 32
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8wjdb"]
+font = ExtResource("1_0dv8r")
+font_size = 8
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[node name="gameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7yyp5")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="gameOver label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "YOU DIED"
+label_settings = SubResource("LabelSettings_04121")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Retry Label" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Press 'space' to Retry"
+label_settings = SubResource("LabelSettings_8wjdb")
+horizontal_alignment = 1
+vertical_alignment = 1

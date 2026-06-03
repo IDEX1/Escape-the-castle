@@ -1,0 +1,104 @@
+[gd_scene load_steps=9 format=3 uid="uid://ufeyx66ndjpd"]
+
+[ext_resource type="Texture2D" uid="uid://6w0d34wgua0s" path="res://assest/enemy/ballEnemy.png" id="1_0wtv1"]
+[ext_resource type="Script" path="res://script/ball.gd" id="1_esunm"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_y77q3"]
+radius = 6.0
+height = 12.0
+
+[sub_resource type="Animation" id="Animation_vplrp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_g0k3j"]
+resource_name = "attack"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [2, 1]
+}
+
+[sub_resource type="Animation" id="Animation_yh28w"]
+resource_name = "ballIdle"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wayct"]
+_data = {
+"RESET": SubResource("Animation_vplrp"),
+"attack": SubResource("Animation_g0k3j"),
+"ballIdle": SubResource("Animation_yh28w")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spcht"]
+size = Vector2(82, 73)
+
+[node name="ball" type="CharacterBody2D"]
+collision_layer = 128
+collision_mask = 128
+script = ExtResource("1_esunm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_0wtv1")
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(-3, -1)
+shape = SubResource("CapsuleShape2D_y77q3")
+
+[node name="ballAnimition" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_wayct")
+}
+speed_scale = 0.5
+
+[node name="playerDetecter" type="Area2D" parent="."]
+collision_layer = 256
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="playerDetecter"]
+visible = false
+position = Vector2(-3, 0.5)
+shape = SubResource("RectangleShape2D_spcht")
+
+[node name="Timer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 3.0
+
+[connection signal="body_entered" from="playerDetecter" to="." method="_on_player_detecter_body_entered"]
+[connection signal="body_exited" from="playerDetecter" to="." method="_on_player_detecter_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

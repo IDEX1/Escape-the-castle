@@ -1,0 +1,82 @@
+[gd_scene load_steps=8 format=3 uid="uid://md21nskkh03q"]
+
+[ext_resource type="Script" path="res://script/pause.gd" id="1_wvemm"]
+[ext_resource type="Texture2D" uid="uid://chx60a7bm5voa" path="res://assest/Menu Buttons/Square Buttons/Square Buttons/Audio Square Button.png" id="2_iotah"]
+[ext_resource type="AudioStream" uid="uid://douc0e7ntt0bk" path="res://sound/Menu Selection Click.wav" id="2_qu543"]
+[ext_resource type="FontFile" uid="uid://caoedbpcr00ey" path="res://font/RETRO_SPACE_INV.ttf" id="2_sfht5"]
+[ext_resource type="Texture2D" uid="uid://bspwhgrcsr0if" path="res://assest/Menu Buttons/Square Buttons/Colored Square Buttons/Audio col_Square Button.png" id="3_coa3a"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_21mml"]
+texture = ExtResource("3_coa3a")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lnlwj"]
+texture = ExtResource("2_iotah")
+
+[node name="pause" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wvemm")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+
+[node name="resume" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_sfht5")
+text = "resume"
+icon_alignment = 1
+
+[node name="Menu" type="Button" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_sfht5")
+theme_override_font_sizes/font_size = 16
+text = "Menu"
+
+[node name="Quit" type="Button" parent="CenterContainer/VBoxContainer"]
+process_mode = 3
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_sfht5")
+theme_override_font_sizes/font_size = 16
+text = "Quit"
+
+[node name="MouseEnterd" type="AudioStreamPlayer2D" parent="."]
+process_mode = 3
+stream = ExtResource("2_qu543")
+
+[node name="Button" type="Button" parent="."]
+process_mode = 3
+layout_mode = 0
+offset_left = 261.0
+offset_top = 102.0
+offset_right = 280.0
+offset_bottom = 120.0
+theme_override_styles/focus = SubResource("StyleBoxTexture_21mml")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_21mml")
+theme_override_styles/hover = SubResource("StyleBoxTexture_21mml")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lnlwj")
+theme_override_styles/normal = SubResource("StyleBoxTexture_lnlwj")
+
+[connection signal="mouse_entered" from="CenterContainer/VBoxContainer/resume" to="." method="_on_resume_mouse_entered"]
+[connection signal="mouse_exited" from="CenterContainer/VBoxContainer/resume" to="." method="_on_resume_mouse_exited"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/resume" to="." method="_on_resume_pressed"]
+[connection signal="mouse_entered" from="CenterContainer/VBoxContainer/Menu" to="." method="_on_menu_mouse_entered"]
+[connection signal="mouse_exited" from="CenterContainer/VBoxContainer/Menu" to="." method="_on_menu_mouse_exited"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Menu" to="." method="_on_menu_pressed"]
+[connection signal="mouse_entered" from="CenterContainer/VBoxContainer/Quit" to="." method="_on_quit_mouse_entered"]
+[connection signal="mouse_exited" from="CenterContainer/VBoxContainer/Quit" to="." method="_on_quit_mouse_exited"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

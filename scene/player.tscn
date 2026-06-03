@@ -1,0 +1,205 @@
+[gd_scene load_steps=17 format=3 uid="uid://dfkqjkpfrrf5o"]
+
+[ext_resource type="Script" path="res://script/PlayerMoveS.gd" id="1_v0dob"]
+[ext_resource type="Texture2D" uid="uid://b4t7etltcww5" path="res://assest/player.png" id="2_320jg"]
+[ext_resource type="AudioStream" uid="uid://b0xg4kehx8xgx" path="res://sound/jumpSound.mp3" id="3_0dsna"]
+[ext_resource type="AudioStream" uid="uid://cge1wi5k5864m" path="res://sound/gameOverSound.mp3" id="4_xwyww"]
+[ext_resource type="AudioStream" uid="uid://c1naj1vivcdo6" path="res://sound/playerHeat.wav" id="5_t8mj1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_thq4h"]
+size = Vector2(11.3158, 15.7895)
+
+[sub_resource type="Animation" id="Animation_3e3am"]
+resource_name = "idle"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_gloj6"]
+resource_name = "jump"
+length = 0.4
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 0]
+}
+
+[sub_resource type="Animation" id="Animation_yma6y"]
+resource_name = "on_ladder"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+
+[sub_resource type="Animation" id="Animation_phaj1"]
+resource_name = "run"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wnqn0"]
+_data = {
+"idle": SubResource("Animation_3e3am"),
+"jump": SubResource("Animation_gloj6"),
+"on_ladder": SubResource("Animation_yma6y"),
+"run": SubResource("Animation_phaj1")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u4uyv"]
+size = Vector2(11, 15)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uln7g"]
+size = Vector2(9, 14)
+
+[sub_resource type="Animation" id="Animation_dpe13"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_er826"]
+resource_name = "playerHurt"
+length = 0.3
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0001, 0.0002, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 0.501961), Color(1, 0, 0, 0.501961), Color(1, 0, 0, 0.501961), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_382gh"]
+_data = {
+"RESET": SubResource("Animation_dpe13"),
+"playerHurt": SubResource("Animation_er826")
+}
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+collision_layer = 809
+collision_mask = 553
+script = ExtResource("1_v0dob")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.625, -2.5)
+scale = Vector2(0.95, 0.95)
+shape = SubResource("RectangleShape2D_thq4h")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_wnqn0")
+}
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -12)
+position_smoothing_enabled = true
+
+[node name="jumpSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_0dsna")
+
+[node name="dethSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_xwyww")
+area_mask = 4
+
+[node name="door&ladderCheack" type="Area2D" parent="."]
+collision_layer = 40
+collision_mask = 62
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="door&ladderCheack"]
+visible = false
+position = Vector2(-0.5, -2.5)
+shape = SubResource("RectangleShape2D_u4uyv")
+
+[node name="EnemiesDet" type="Area2D" parent="."]
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemiesDet"]
+visible = false
+position = Vector2(-0.5, -3)
+shape = SubResource("RectangleShape2D_uln7g")
+
+[node name="playerHeath" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_t8mj1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+clip_children = 2
+position = Vector2(-1.52588e-05, -3.00001)
+scale = Vector2(1.426, 1)
+texture = ExtResource("2_320jg")
+hframes = 6
+vframes = 2
+region_rect = Rect2(3, 0, 10, 18)
+
+[node name="ColorRect" type="ColorRect" parent="Sprite2D"]
+offset_left = -18.9341
+offset_top = -21.0
+offset_right = 21.0659
+offset_bottom = 19.0
+color = Color(1, 0, 0, 0)
+
+[node name="EffectBlink" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_382gh")
+}
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="area_entered" from="door&ladderCheack" to="." method="_on_doorladder_cheack_area_entered"]
+[connection signal="body_entered" from="door&ladderCheack" to="." method="_on_doorladder_cheack_body_entered"]
+[connection signal="body_exited" from="door&ladderCheack" to="." method="_on_doorladder_cheack_body_exited"]
+[connection signal="body_entered" from="EnemiesDet" to="." method="_on_enemies_det_body_entered"]
